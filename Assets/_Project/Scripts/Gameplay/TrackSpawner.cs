@@ -85,6 +85,7 @@ namespace Game.Gameplay
                {
                    TrackChunk chunk = Instantiate(prefab, chunkParent);
                    chunk.Pool = pool;
+                   chunk.Player = player;
                    return chunk;
                },
                actionOnGet: chunk => chunk.gameObject.SetActive(true),

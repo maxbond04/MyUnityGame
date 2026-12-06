@@ -16,6 +16,9 @@ namespace Game.Gameplay
 
         public IObjectPool<TrackChunk> Pool { get; set; }
 
+        // Set by TrackSpawner, used by moving obstacles
+        public Transform Player { get; set; }
+
         public void Release()
         {
             if (Pool != null) Pool.Release(this);
