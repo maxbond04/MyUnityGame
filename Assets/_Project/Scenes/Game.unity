@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 38313660}
   - component: {fileID: 38313663}
   - component: {fileID: 38313662}
+  - component: {fileID: 38313664}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -286,6 +287,20 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &38313664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38313655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1eb3c595d4965a4aad82f698ff2cb46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.PlayerCrash
+  duration: 0.35
+  tipAngle: 80
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -861,9 +876,12 @@ GameObject:
   m_Component:
   - component: {fileID: 1882352849}
   - component: {fileID: 1882352848}
-  - component: {fileID: 1882352850}
   - component: {fileID: 1882352851}
   - component: {fileID: 1882352852}
+  - component: {fileID: 1882352856}
+  - component: {fileID: 1882352855}
+  - component: {fileID: 1882352854}
+  - component: {fileID: 1882352853}
   m_Layer: 0
   m_Name: _Systems
   m_TagString: Untagged
@@ -898,18 +916,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1882352850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1882352847}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d43f1055e4d3a45228d9ba979727cb63, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.DevAutoStart
 --- !u!114 &1882352851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -934,6 +940,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d2fcf81f73944ae8b7e26ecc3f1f598, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.DevStats
+--- !u!114 &1882352853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882352847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e359b2e9009c84f9de6992ee24cb35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.CoinEffects
+  splashPrefab: {fileID: 2141918702235460956, guid: 26e047168f7470744be60df5790e5056, type: 3}
+  poolSize: 8
+--- !u!114 &1882352854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882352847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2869a705fab8e44448d2c3641b02cd02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.RunFlow
+  input: {fileID: 1882352851}
+  runner: {fileID: 38313660}
+  victoryDistance: 1000
+--- !u!114 &1882352855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882352847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2341c2b303998c64e91a6e231a8c7be3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.UI::Game.UI.RunScreens
+--- !u!114 &1882352856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882352847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8673319d44e0314c9ac2fb830f57fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Core::Game.Core.RunSession
 --- !u!1 &1892269112
 GameObject:
   m_ObjectHideFlags: 0

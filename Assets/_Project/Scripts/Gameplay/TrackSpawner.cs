@@ -13,6 +13,7 @@ namespace Game.Gameplay
         [SerializeField] private TrackChunk[] chunkPrefabs;
 
         [Header("Streaming")]
+        [SerializeField] private float startClearDistance = 12f; // no coins closer than this to the start of a run
         [SerializeField] private float spawnAheadDistance = 120f;
         [SerializeField] private float despawnBehindDistance = 30f;
         [SerializeField] private float startOffset = 15f;      // first chunk starts this far behind the player
@@ -139,6 +140,7 @@ namespace Game.Gameplay
             TrackChunk chunk = pools[index].Get();
 
             chunk.transform.SetPositionAndRotation(new Vector3(0f, 0f, nextSpawnZ), Quaternion.identity);
+            chunk.HideCoinsBefore(startZ + startClearDistance);
             nextSpawnZ += chunk.Length;
 
             active.Enqueue(chunk);
