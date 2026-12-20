@@ -73,7 +73,10 @@ namespace Game.Gameplay
 
         private void Update()
         {
-            if (GameStateManager.Instance.Current != GameState.Playing) return;
+            GameState state = GameStateManager.Instance.Current;
+            bool running = state == GameState.Playing;
+            bool settling = state == GameState.GameOver || state == GameState.Victory;
+            if (!running && !settling) return;
 
             float dt = Time.deltaTime;
 
@@ -87,9 +90,10 @@ namespace Game.Gameplay
             float verticalStep = (previousVelocity + verticalVelocity) * 0.5f * dt;
 
             Vector3 pos = transform.position;
-            float newX = laneMover.StepX(pos.x, dt);
+            float newX = running ? laneMover.StepX(pos.x, dt) : pos.x;
+            float forward = running ? runner.CurrentSpeed * dt : 0f; // Z velocity is 0 after a crash or a win
 
-            controller.Move(new Vector3(newX - pos.x, verticalStep, runner.CurrentSpeed * dt));
+            controller.Move(new Vector3(newX - pos.x, verticalStep, forward));
         }
     }
 }
