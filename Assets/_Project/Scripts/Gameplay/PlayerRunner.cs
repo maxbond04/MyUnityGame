@@ -50,6 +50,9 @@ namespace Game.Gameplay
 
             survivedTime += Time.deltaTime;
             CurrentSpeed = baseSpeed + speedIncrease * Mathf.Floor(survivedTime / rampInterval);
+
+            if (RunSession.Instance != null)
+                RunSession.Instance.Distance = Distance;
         }
     }
 }

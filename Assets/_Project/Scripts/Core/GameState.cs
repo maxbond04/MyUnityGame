@@ -8,6 +8,7 @@ namespace Game.Core
         MainMenu,
         Playing,
         Paused,
-        GameOver
+        GameOver,
+        Victory
     }
 }

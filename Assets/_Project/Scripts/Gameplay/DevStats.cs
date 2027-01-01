@@ -1,9 +1,11 @@
 using System;
 using UnityEngine;
+using Game.Core;
 
 namespace Game.Gameplay
 {
-    // TEMPORARY: FPS and memory readout for profiling the pooling (2.1.4). Delete with the other dev code.
+    // TEMPORARY developer readout: FPS, memory, GC runs and run data.
+    // Active only in the Editor and in development builds. Delete with the other dev code.
     public class DevStats : MonoBehaviour
     {
         private float timer;
@@ -11,15 +13,28 @@ namespace Game.Gameplay
         private string text = "";
         private GUIStyle style;
 
+        private void Awake()
+        {
+            // Never runs in release builds: no string formatting and no IMGUI drawing
+            if (!Debug.isDebugBuild) enabled = false;
+        }
+
         private void Update()
         {
             frames++;
             timer += Time.unscaledDeltaTime;
-            if (timer < 0.5f) return;
+            if (timer < 0.25f) return;
 
             float fps = frames / timer;
             float memoryMb = GC.GetTotalMemory(false) / (1024f * 1024f);
-            text = $"FPS: {fps:F0}\nMem: {memoryMb:F1} MB\nGC runs: {GC.CollectionCount(0)}";
+
+            RunSession session = RunSession.Instance;
+            string run = session != null
+                ? $"\nCoins: {session.CoinsCollected}\nMeters: {session.MetersTraveled}"
+                  + (session.IsFinished ? $"\nTotal score: {session.TotalScore}" : "")
+                : "";
+
+            text = $"FPS: {fps:F0}\nMem: {memoryMb:F1} MB\nGC runs: {GC.CollectionCount(0)}{run}";
             frames = 0;
             timer = 0f;
         }
@@ -27,7 +42,7 @@ namespace Game.Gameplay
         private void OnGUI()
         {
             style ??= new GUIStyle(GUI.skin.label) { fontSize = 22 };
-            GUI.Label(new Rect(20, 110, 400, 120), text, style);
+            GUI.Label(new Rect(20, 20, 400, 200), text, style);
         }
     }
 }

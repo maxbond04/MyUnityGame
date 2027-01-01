@@ -60,5 +60,21 @@ namespace Game.Input
         private void OnLeft(InputAction.CallbackContext _) => LaneChangeRequested?.Invoke(-1);
         private void OnRight(InputAction.CallbackContext _) => LaneChangeRequested?.Invoke(1);
         private void OnJump(InputAction.CallbackContext _) => JumpRequested?.Invoke();
+
+        // Raised when the player presses Space or taps the screen. It is polled in Update (not an
+        // InputAction callback), so it always runs after the Jump callback of the same frame,
+        // which is ignored outside of Playing; the start press therefore never turns into a jump.
+        public event Action StartRequested;
+
+        private void Update()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
+                StartRequested?.Invoke();
+
+            Touchscreen touchscreen = Touchscreen.current;
+            if (touchscreen != null && touchscreen.primaryTouch.press.wasPressedThisFrame)
+                StartRequested?.Invoke();
+        }
     }
 }

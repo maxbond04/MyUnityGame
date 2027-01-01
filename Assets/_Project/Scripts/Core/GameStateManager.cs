@@ -38,6 +38,7 @@ namespace Game.Core
         public void StartRun() => SetState(GameState.Playing);
         public void Pause() { if (Current == GameState.Playing) SetState(GameState.Paused); }
         public void Resume() { if (Current == GameState.Paused) SetState(GameState.Playing); }
+        public void Win() { if (Current == GameState.Playing) SetState(GameState.Victory); }
         public void EndRun() { if (Current == GameState.Playing) SetState(GameState.GameOver); }
         public void ToMenu() => SetState(GameState.MainMenu);
     }
