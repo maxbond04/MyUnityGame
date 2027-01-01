@@ -20,6 +20,8 @@ namespace Game.Gameplay
         private Vector3 startPosition;
         private float verticalVelocity;
 
+        public event System.Action Jumped;
+
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -69,6 +71,7 @@ namespace Game.Gameplay
             // Initial upward velocity that reaches exactly jumpHeight under our gravity
             float gravity = -Physics.gravity.y * gravityScale;
             verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight);
+            Jumped?.Invoke();
         }
 
         private void Update()
